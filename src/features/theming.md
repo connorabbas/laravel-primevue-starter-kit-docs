@@ -47,12 +47,6 @@ Creating your own theme preset is simple. You can:
 
 For detailed guidance on customization, please refer to the [PrimeVue Styled Mode Docs](https://v4.primevue.org/theming/styled/).
 
-## Demo - Theme Selector
-
-The [demo application](https://laravel-primevue.sodakswe.dev) appearance settings page (`/settings/appearance` route) provides a theme selector to showcase the provided preset options.
-
-![theme-selector](/images/theme-selector-ss.png)
-
 ## PrimeVue v4 w/ Tailwind CSS
 
 To clarify, Tailwind is **not** used for any component styling in this starter kit; instead, we use PrimeVue's styled mode with a custom theme preset implementation for component styling. Tailwind is applied solely for layout purposes **around** PrimeVue components and for minimal styling when needed.
