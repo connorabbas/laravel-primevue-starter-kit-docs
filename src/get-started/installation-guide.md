@@ -8,7 +8,7 @@ The easiest way to get started developing locally is to use either [Laravel Herd
 
 ### Docker
 
-If you want more flexibility and already have Docker knowledge, this starter kit provides a streamlined [Docker development setup](/development/docker) to get you up and running in no time. You'll want to use the [Manual (Git)](#manual-git) installation option if you don't want/have PHP, Composer, & Node installed on your machine.
+Use [Manual (Git)](#manual-git) to clone the starter kit, then follow the [Docker development guide](/development/docker) for setup and dependency installation inside the container.
 
 ## Laravel Installer
 
@@ -37,22 +37,24 @@ Clone directly from source repository:
 ::: code-group
 
 ```bash [HTTPS]
-git clone https://github.com/connorabbas/laravel-primevue-starter-kit.git your-project-name
+git clone https://github.com/connorabbas/laravel-php-primevue-starter-kit.git your-project-name
 ```
 
 ```bash [SSH]
-git clone git@github.com:connorabbas/laravel-primevue-starter-kit.git your-project-name
+git clone git@github.com:connorabbas/laravel-php-primevue-starter-kit.git your-project-name
 ```
 
 :::
 
 Alternatively:
 
--   Create a new repository using the [public template](https://github.com/new?template_name=laravel-primevue-starter-kit&template_owner=connorabbas) (then clone)
--   Create a [new fork](https://github.com/connorabbas/laravel-primevue-starter-kit/fork) (then clone)
+-   Create a new repository using the [public template](https://github.com/new?template_name=laravel-php-primevue-starter-kit&template_owner=connorabbas) (then clone)
+-   Create a [new fork](https://github.com/connorabbas/laravel-php-primevue-starter-kit/fork) (then clone)
 -   Download the ZIP
 
 ### Setup
+
+For a Dev Container or Docker Compose, continue with the [Docker development guide](/development/docker). Use the steps below when running PHP, Composer, and Node.js directly on your machine.
 
 1. **Navigate to the project directory**:
 
