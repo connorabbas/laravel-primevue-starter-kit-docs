@@ -1,6 +1,8 @@
 # Development with Docker
 
-The development container runs PHP 8.5, Nginx, Composer, and Node.js 22. Laravel uses SQLite by default, and Traefik routes browser requests to both Laravel and Vite. You can run the entire setup without installing PHP, Composer, or Node.js on the host.
+The starter kit builds its development container on [Server Side Up's PHP Docker images](https://serversideup.net/open-source/docker-php/), using `serversideup/php:8.5-fpm-nginx-bookworm` by default. We chose these images for their ease of use, security-focused defaults, and Docker and PHP best practices. They bundle PHP-FPM with Nginx, support running as a non-root user, and simplify PHP extension installation and file permission management.
+
+The container also provides Composer and Node.js 22. Laravel uses SQLite by default, and Traefik routes browser requests to both Laravel and Vite. You can run the entire setup without installing PHP, Composer, or Node.js on the host.
 
 ## Prerequisites
 

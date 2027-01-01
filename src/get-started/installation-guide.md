@@ -10,6 +10,8 @@ The easiest way to get started developing locally is to use either [Laravel Herd
 
 ### Docker
 
+The starter kit's development container uses [Server Side Up's PHP Docker images](https://serversideup.net/open-source/docker-php/) for a ready-to-use PHP-FPM and Nginx setup with security-focused defaults, including non-root operation.
+
 Use [Manual (Git)](#manual-git) to clone the starter kit, then follow the [Docker development guide](/development/docker) for setup and dependency installation inside the container.
 
 ## Laravel Installer
