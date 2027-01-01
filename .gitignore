@@ -2,6 +2,7 @@
 *.log
 *.tgz
 .env
+/.devcontainer/dc.env
 .DS_Store
 .idea
 .temp

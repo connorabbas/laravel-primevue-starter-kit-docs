@@ -3,20 +3,27 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.local
-    container_name: laravel-primevue-docs
-    entrypoint: /bin/sh
-    working_dir: /workspace
+      args:
+        USER_ID: '${USER_ID:-1000}'
+        GROUP_ID: '${GROUP_ID:-1000}'
+    init: true
+    command: ['tail', '-f', '/dev/null']
+    environment:
+      VITE_APP_PORT: '${VITE_APP_PORT:-5173}'
+      VITE_DEV_SERVER_URL: 'http://${APP_DOMAIN:-laravel-primevue-docs.localhost}'
+      VITE_USE_POLLING: '${VITE_USE_POLLING:-false}'
     volumes:
       - '.:/workspace'
-    tty: true
     labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.laravel-primevue-docs.rule=Host(`laravel-primevue-docs.localhost`)"
-      - "traefik.http.services.laravel-primevue-docs.loadbalancer.server.port=${VITEPRESS_PORT}"
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=traefik_proxy'
+      - 'traefik.http.routers.${COMPOSE_PROJECT_NAME:-laravel-primevue-docs}.rule=Host(`${APP_DOMAIN:-laravel-primevue-docs.localhost}`)'
+      - 'traefik.http.routers.${COMPOSE_PROJECT_NAME:-laravel-primevue-docs}.service=${COMPOSE_PROJECT_NAME:-laravel-primevue-docs}'
+      - 'traefik.http.services.${COMPOSE_PROJECT_NAME:-laravel-primevue-docs}.loadbalancer.server.port=${VITE_APP_PORT:-5173}'
     networks:
       - proxy
 
 networks:
   proxy:
-    name: "traefik_proxy"
+    name: traefik_proxy
     external: true
