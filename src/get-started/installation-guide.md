@@ -2,6 +2,8 @@
 
 ## Development Environment
 
+The starter kit requires PHP 8.5, Composer, and Node.js 22 (22.12 or newer). The development container provides these tools.
+
 ### Basic
 
 The easiest way to get started developing locally is to use either [Laravel Herd](https://herd.laravel.com/windows), or [Laragon](https://laragon.org/). Reference [Laravel's installation docs](https://laravel.com/docs/master/installation#creating-a-laravel-project) to learn more. It's recommended to use the [Laravel Installer](#laravel-installer) installation option for this type of environment.
@@ -99,3 +101,11 @@ For a Dev Container or Docker Compose, continue with the [Docker development gui
     ```bash
     npm install
     ```
+
+## Development checks
+
+Run `npm run dev` for the Vite Plus dev server. Use `npm run format:check`, `npm run lint`, and `npm run typecheck` to run the frontend checks used in CI. `npm run format` and `npm run lint:fix` apply formatting and lint fixes.
+
+Run `php artisan test` for the PHPUnit suite. Tests use an in-memory SQLite database. After changing a named route or a PHP Data type, run `php artisan typescript:transform` to regenerate the frontend contracts.
+
+When upgrading an existing app, check files stored on Laravel's `local` disk: it now defaults to `storage/app/private`. Move any existing private files that your application still needs to the new disk root. For SMTP, use `MAIL_SCHEME` in place of the old `MAIL_ENCRYPTION` setting.

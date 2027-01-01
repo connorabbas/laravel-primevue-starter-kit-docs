@@ -55,6 +55,7 @@ In that shell, run `composer install --no-interaction` and `npm ci`, then run th
 
 - `VITE_APP_PORT` changes Vite's internal port (default `5173`). The browser still connects to the Traefik hostname without a port.
 - `VITE_USE_POLLING=true` enables polling if file changes on the bind mount aren't detected.
+- `TRUSTED_PROXIES` accepts a comma-separated list of proxy addresses or CIDR ranges when Laravel needs to honor forwarded host, port, protocol, or client IP headers.
 - `XDEBUG_MODE=debug` enables Xdebug after the container is recreated.
 
 If you're upgrading from the previous PostgreSQL-based Docker setup, remove the old `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` settings when switching to the default SQLite file. The old PostgreSQL data is stored separately and won't be imported automatically.
