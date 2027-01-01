@@ -127,7 +127,7 @@ npm run format
 npm run lint:fix
 ```
 
-Run the PHPUnit suite. Tests use an in-memory SQLite database:
+Run the Pest test suite. Tests use an in-memory SQLite database:
 
 ```bash
 php artisan test
