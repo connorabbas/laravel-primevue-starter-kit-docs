@@ -2,7 +2,7 @@
 
 ## Development Environment
 
-The starter kit requires PHP 8.5, Composer, and Node.js 22 (22.12 or newer). The development container provides these tools.
+The starter kit requires PHP 8.5, Composer, and Node.js 22 (22.18 or newer in the 22 series). The development container provides these tools.
 
 ### Basic
 
