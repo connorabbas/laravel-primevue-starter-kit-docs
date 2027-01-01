@@ -3,16 +3,16 @@
 ::: warning
 Before adopting this starter kit, be aware that it is designed for [PrimeVue v4](https://v4.primevue.org/), the final MIT-licensed open source release. PrimeTek has announced that PrimeVue v5 will transition to the [new PrimeUI licensing model](https://primeui.dev/pricing) and will no longer be released as open source. As a result, this starter kit does not plan to migrate to PrimeVue v5.
 
-Consider migrating the PrimeVue packages to use [OpenVue](https://openvue.dev/), or use the [Laravel Nuxt UI Starter Kit](https://github.com/connorabbas/laravel-nuxtui-starter-kit) as an alternative.
+Consider migrating the PrimeVue packages to use [OpenVue](https://openvue.dev/), or use the [Laravel PHP Nuxt UI Starter Kit](https://github.com/connorabbas/laravel-php-nuxtui-starter-kit) as an alternative.
 :::
 
 ## About
 
-An opinionated authentication starter-kit for [Laravel](https://laravel.com/docs/master), built with [Intertia.js](https://inertiajs.com/), [Vue.js](https://vuejs.org/), [TypeScript](https://www.typescriptlang.org/), [PrimeVue](https://v4.primevue.org/) components, and [Tailwind CSS](https://tailwindcss.com/).
+An opinionated authentication starter kit for [Laravel PHP](https://laravel.com/php/docs/master), built with [Inertia.js](https://inertiajs.com/), [Vue.js](https://vuejs.org/), [TypeScript](https://www.typescriptlang.org/), [PrimeVue](https://v4.primevue.org/) components, and [Tailwind CSS](https://tailwindcss.com/).
 
-This starter kit aims to provide similar functionality as the official [Laravel + Vue Starter Kit](https://github.com/laravel/vue-starter-kit), but utilizing **PrimeVue** components instead of **Shadcn for Vue**.
+This starter kit aims to provide similar functionality to the official [Vue starter kit for Laravel PHP](https://github.com/laravel/vue-starter-kit), using **PrimeVue** components instead of **Shadcn for Vue**.
 
-This starter kit provides an implementation of all of Laravel's authentication features powered by [Laravel Fortify](https://laravel.com/docs/master/fortify), including: login, registration, password reset, email verification, password confirmation, and two-factor authentication. There is also a User profile page, where authenticated Users can update their information (name, email, password), or delete their account if desired.
+This starter kit implements Laravel PHP's authentication features with [Laravel Fortify](https://laravel.com/php/docs/master/fortify), including login, registration, password reset, email verification, password confirmation, and two-factor authentication. There is also a User profile page, where authenticated Users can update their information (name, email, password), or delete their account if desired.
 
 To view the starter kit in action, you can visit the [demo site](https://laravel-primevue.sodakswe.dev).
 

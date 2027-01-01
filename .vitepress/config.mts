@@ -21,8 +21,8 @@ export default defineConfig({
             },
         },
     },
-    title: 'Laravel + PrimeVue',
-    description: 'Documentation for connorabbas/laravel-primevue-starter-kit project',
+    title: 'Laravel PHP + PrimeVue Starter Kit',
+    description: 'Documentation for the Laravel PHP + PrimeVue Starter Kit',
     appearance: 'force-dark',
     markdown: {
         // https://shiki.style/themes#bundled-themes
@@ -31,7 +31,7 @@ export default defineConfig({
     themeConfig: {
         // https://vitepress.dev/reference/default-theme-config
         nav: [
-            { text: 'Laravel Docs', link: 'https://laravel.com/docs/master' },
+            { text: 'Laravel PHP Docs', link: 'https://laravel.com/php/docs/master' },
             { text: 'PrimeVue Docs (v4)', link: 'https://v4.primevue.org/' },
         ],
 
