@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import { defineConfig } from 'vitepress';
 
-const devPort = parseInt(process.env.VITEPRESS_PORT || '5173');
-const hostDomain = process.env.VITEPRESS_HOST_DOMAIN || 'localhost';
+const devPort = Number(process.env.VITE_APP_PORT || 5173);
+const devServerUrl = process.env.VITE_DEV_SERVER_URL ? new URL(process.env.VITE_DEV_SERVER_URL) : undefined;
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -11,18 +11,17 @@ export default defineConfig({
     vite: {
         server: {
             port: devPort,
-            host: true,
-            hmr: {
-                host: hostDomain,
-            },
-            cors: true,
+            strictPort: true,
+            host: devServerUrl ? '0.0.0.0' : 'localhost',
+            origin: devServerUrl?.origin,
+            allowedHosts: devServerUrl ? [devServerUrl.hostname] : undefined,
             watch: {
-                usePolling: true,
+                usePolling: process.env.VITE_USE_POLLING === 'true',
             },
         },
     },
-    title: 'Laravel + PrimeVue',
-    description: 'Documentation for connorabbas/laravel-primevue-starter-kit project',
+    title: 'Laravel PHP + PrimeVue Starter Kit',
+    description: 'Documentation for the Laravel PHP + PrimeVue Starter Kit',
     appearance: 'force-dark',
     markdown: {
         // https://shiki.style/themes#bundled-themes
@@ -31,7 +30,7 @@ export default defineConfig({
     themeConfig: {
         // https://vitepress.dev/reference/default-theme-config
         nav: [
-            { text: 'Laravel Docs', link: 'https://laravel.com/docs/master' },
+            { text: 'Laravel PHP Docs', link: 'https://laravel.com/php/docs/master' },
             { text: 'PrimeVue Docs (v4)', link: 'https://v4.primevue.org/' },
         ],
 

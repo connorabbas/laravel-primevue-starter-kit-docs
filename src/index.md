@@ -3,9 +3,9 @@
 layout: home
 
 hero:
-    name: 'Laravel + PrimeVue Starter Kit'
+    name: 'Laravel PHP + PrimeVue Starter Kit'
     text: 'Documentation'
-    tagline: A productive and easily customizable starter-kit for Laravel & Vue.js
+    tagline: A productive and easily customizable starter kit for Laravel PHP and Vue.js
     actions:
         - theme: brand
           text: Get Started
@@ -14,9 +14,9 @@ hero:
 features:
     - icon:
           src: /images/laravel-logo.svg
-      title: Laravel
+      title: Laravel PHP
       details: The PHP framework for web artisans, the most productive way to ship web apps
-      link: https://laravel.com/
+      link: https://laravel.com/php
     - icon:
           src: /images/primevue-logo.webp
       title: PrimeVue Components
@@ -25,6 +25,6 @@ features:
     - icon:
           src: /images/inertia-new-logo.png
       title: Inertia.js
-      details: The modern monolith, easily bridge a Laravel back-end with a Vue.js front-end
+      details: The modern monolith, easily bridge a Laravel PHP back end with a Vue.js front end
       link: https://inertiajs.com/
 ---

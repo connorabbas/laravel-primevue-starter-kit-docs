@@ -16,68 +16,24 @@ php artisan inertia:start-ssr
 
 With the server running, you should be able to access your app within the browser with server-side rendering enabled. You can reference [Inertia's SSR Documentation](https://inertiajs.com/docs/v3/advanced/server-side-rendering) for further information.
 
-## Disable SSR / SPA Only Mode
+For local development, the following command builds both bundles and starts the Laravel PHP development server, the queue worker, log tailing, and the SSR server together:
 
-If your application is not public facing and does not require server-side rendering (internal administrative application, dashboard, etc.) then you can remove the SSR related configurations to have the site operate as a traditional SPA, without server-rendered markup and client-side hydration.
+```bash
+composer dev:ssr
+```
 
-Use the following steps to disable SSR:
+## Client-Side Rendering Only
 
-1. Delete `resources/js/ssr.ts`
-2. Front-end code changes
+Set `INERTIA_SSR_ENABLED=false` in `.env`. If Laravel PHP is using cached configuration, clear it:
 
-    ::: code-group
+```bash
+php artisan config:clear
+```
 
-    ```ts [resources/js/app.ts]
-    import { createSSRApp, h } from 'vue' // [!code --]
-    import { createApp, h } from 'vue' // [!code ++]
+Build the client bundle:
 
-    // ...
+```bash
+npm run build
+```
 
-    createSSRApp({ // [!code --]
-    createApp({  // [!code ++]
-        render: () => h(AppRoot, {}, {
-            default: () => h(App, props)
-        })
-    })
-    ```
-
-    ```ts [resources/js/layouts/app/SidebarLayout.vue]
-    import { useSsrStorage } from '@/composables/useSsrStorage' // [!code --]
-    import { useStorage } from '@vueuse/core' // [!code ++]
-
-    // ...
-
-    const sidebarOpen = useSsrStorage('desktop-sidebar-open', true) // [!code --]
-    const sidebarOpen = useStorage('desktop-sidebar-open', true) // [!code ++]
-    ```
-
-    ```json [package.json]
-    "scripts": {
-        "dev": "vite",
-        "build": "vite build",
-        "build:ssr": "vite build && vite build --ssr", // [!code --]
-        "lint": "eslint . --fix"
-    }
-    ```
-
-    ```js [vite.config.ts]
-    plugins: [
-        laravel({
-            input: 'resources/js/app.ts',
-            ssr: 'resources/js/ssr.ts', // [!code --]
-            refresh: true,
-        }),
-        // ...
-    ]
-    ```
-
-    :::
-
-3. Back-end code changes
-   ::: code-group
-
-    ```shell [.env]
-    INERTIA_SSR_ENABLED=false
-    ```
-
-    :::
+The same client entry point mounts a Vue app when there is no server-rendered markup and hydrates it when SSR is enabled.

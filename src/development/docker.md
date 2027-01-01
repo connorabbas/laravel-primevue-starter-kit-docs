@@ -1,51 +1,86 @@
 # Development with Docker
 
-This starter kit is configured to use Docker Compose for local development with just a few extra steps, powered by images & configuration from [Laravel Sail](https://laravel.com/docs/master/sail). With this setup, you do not need PHP, Composer, PostgreSQL or Node.js installed on your machine to get up and running with this project.
+The starter kit builds its development container on [Server Side Up's PHP Docker images](https://serversideup.net/open-source/docker-php/), using `serversideup/php:8.5-fpm-nginx-bookworm` by default. We chose these images for their ease of use, security-focused defaults, and Docker and PHP best practices. They bundle PHP-FPM with Nginx, support running as a non-root user, and simplify PHP extension installation and file permission management.
 
-It's assumed that you have [Docker Desktop](https://www.docker.com/products/docker-desktop/), [Docker Compose](https://docs.docker.com/compose/install/), and [Git](https://git-scm.com/downloads) installed on your machine.
+The container also provides Composer and Node.js 22. The Laravel PHP application uses SQLite by default, and Traefik routes browser requests to both the application and Vite. You can run the entire setup without installing PHP, Composer, or Node.js on the host.
 
-If you are developing on Windows, it is highly recommended to use [WSL 2](https://docs.docker.com/desktop/features/wsl/).
+## Prerequisites
 
-## Setup
+- [Docker with Compose](https://docs.docker.com/compose/install/) and Git. On Windows, use [WSL 2](https://docs.docker.com/desktop/features/wsl/).
+- A running Traefik instance attached to the `traefik_proxy` Docker network. You can use this [example Traefik Compose configuration](https://github.com/connorabbas/traefik-docker-compose/blob/master/docker-compose.dev.yml).
+- For the Dev Container workflow, install [VS Code and the Dev Containers extension](https://code.visualstudio.com/docs/devcontainers/tutorial).
 
-1. Install the starter kit using the [Manual (Git)](/get-started/installation-guide.html#manual-git) option
+## Configure the project
 
-2. In a new directory (outside of your Laravel project) create a `traefik/docker-compose.dev.yml` file to create a reverse proxy container using [Traefik](https://doc.traefik.io/traefik/getting-started/quick-start/). You can clone/reference this [example implementation](https://github.com/connorabbas/traefik-docker-compose/blob/master/docker-compose.dev.yml).
-
-3. Step into the directory containing the new compose file, and spin up the Traefik container:
-    ```bash
-    docker compose -f docker-compose.dev.yml up -d
-    ```
-4. Update Laravel app `.env`
+1. Clone the project using [Manual (Git)](/get-started/installation-guide#manual-git), then open the project directory.
+2. If `.env` doesn't exist yet, copy the example file:
 
     ```bash
-    # Use any desired domain ending with .localhost (or configure https with Traefik locally)
-    # Match domain value in docker-compose.dev.yml laravel service labels section
-    APP_URL=http://laravel-primevue.localhost
-
-    DB_CONNECTION=pgsql
-    DB_HOST=pgsql # name of service
-    DB_PORT=5432
-    DB_DATABASE=laravel
-    DB_USERNAME=sail
-    DB_PASSWORD=password
-
-    WWWGROUP=1000
-    WWWUSER=1000
-
-    # Update port values as needed when running multiple projects/services
-    VITE_APP_PORT=5173
-    FORWARD_DB_PORT=5432
+    cp .env.example .env
     ```
 
-5. Build the Laravel app container using one of the following techniques:
-    - Build manually using docker compose CLI
-        ```bash
-        docker compose -f docker-compose.dev.yml up -d
-        ```
-    - Use [Laravel Sail](https://laravel.com/docs/master/sail)
-    - Build as a [VS Code Dev Container](https://code.visualstudio.com/docs/devcontainers/tutorial) using the `Dev Containers: Reopen in Container` command
+    The default Docker settings are:
 
-## Additional configuration
+    ```dotenv
+    APP_DOMAIN=laravel-primevue.localhost
+    APP_URL="http://${APP_DOMAIN}"
+    COMPOSE_PROJECT_NAME=laravel-primevue
+    DB_CONNECTION=sqlite
+    USER_ID=1000
+    GROUP_ID=1000
+    ```
 
-If you wish to add additional services, or swap out PostgreSQL with an alternative database, you can reference the [Laravel Sail stubs](https://github.com/laravel/sail/tree/1.x/stubs) and update the `docker-compose.dev.yml` file as needed.
+3. On Linux or WSL, check your user and group IDs. Set `USER_ID` and `GROUP_ID` to those values if they differ from `1000`.
+
+    ```bash
+    id -u
+    id -g
+    ```
+
+    For another checkout, give it its own `APP_DOMAIN` and `COMPOSE_PROJECT_NAME`.
+
+## Start with VS Code Dev Containers
+
+1. Run **Dev Containers: Reopen in Container** from the VS Code command palette. If you already have a container for this checkout, use **Dev Containers: Rebuild and Reopen in Container**. The creation hook installs Composer and npm dependencies.
+2. In the container terminal, generate an application key if `APP_KEY` is empty:
+
+    ```bash
+    php artisan key:generate
+    ```
+
+    Prepare the database and start Vite:
+
+    ```bash
+    touch database/database.sqlite
+    php artisan migrate
+    npm run dev
+    ```
+
+3. Open [http://laravel-primevue.localhost](http://laravel-primevue.localhost). Keep Vite running for asset refresh and hot module replacement. The browser connects to Vite at `http://vite.laravel-primevue.localhost` through Traefik.
+
+## Start with Docker Compose
+
+To use Compose directly, start the container and open a shell:
+
+```bash
+docker compose -f docker-compose.dev.yml up --build -d
+docker compose -f docker-compose.dev.yml exec laravel bash
+```
+
+Install dependencies in the container shell:
+
+```bash
+composer install --no-interaction
+npm ci
+```
+
+Then follow [step 2 above](#start-with-vs-code-dev-containers) to set up the application key and database and start Vite.
+
+## Local overrides
+
+- `VITE_APP_PORT` changes Vite's internal port (default `5173`). The browser still connects to the Traefik hostname without a port.
+- `VITE_USE_POLLING=true` enables polling if file changes on the bind mount aren't detected.
+- `TRUSTED_PROXIES` accepts a comma-separated list of proxy addresses or CIDR ranges when Laravel PHP needs to honor forwarded host, port, protocol, or client IP headers.
+- `XDEBUG_MODE=debug` enables Xdebug after the container is recreated.
+
+If you're upgrading from the previous PostgreSQL-based Docker setup, remove the old `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` settings when switching to the default SQLite file. The old PostgreSQL data is stored separately and won't be imported automatically.

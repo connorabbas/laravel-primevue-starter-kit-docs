@@ -2,17 +2,21 @@
 
 ## Development Environment
 
+The starter kit requires PHP 8.5, Composer, and Node.js 22 (22.18 or newer in the 22 series). The development container provides these tools.
+
 ### Basic
 
-The easiest way to get started developing locally is to use either [Laravel Herd](https://herd.laravel.com/windows), or [Laragon](https://laragon.org/). Reference [Laravel's installation docs](https://laravel.com/docs/master/installation#creating-a-laravel-project) to learn more. It's recommended to use the [Laravel Installer](#laravel-installer) installation option for this type of environment.
+The easiest way to get started developing locally is to use either [Laravel Herd](https://herd.laravel.com/windows) or [Laragon](https://laragon.org/). See the [Laravel PHP installation docs](https://laravel.com/php/docs/master/installation#creating-a-laravel-project) for more details. The [Laravel Installer](#laravel-installer) is the recommended option for this environment.
 
 ### Docker
 
-If you want more flexibility and already have Docker knowledge, this starter kit provides a streamlined [Docker development setup](/development/docker) to get you up and running in no time. You'll want to use the [Manual (Git)](#manual-git) installation option if you don't want/have PHP, Composer, & Node installed on your machine.
+The starter kit's development container uses [Server Side Up's PHP Docker images](https://serversideup.net/open-source/docker-php/) for a ready-to-use PHP-FPM and Nginx setup with security-focused defaults, including non-root operation.
+
+Use [Manual (Git)](#manual-git) to clone the starter kit, then follow the [Docker development guide](/development/docker) for setup and dependency installation inside the container.
 
 ## Laravel Installer
 
-Setup a new project using the [Laravel installer](https://laravel.com/docs/master/installation#installing-php):
+Set up a new project using the [Laravel Installer](https://laravel.com/php/docs/master/installation#installing-php):
 
 ```bash
 laravel new your-project-name --using=connora/laravel-primevue-starter-kit
@@ -26,7 +30,7 @@ If you don't want to use the Laravel installer, you can use Composer directly:
 composer create-project connora/laravel-primevue-starter-kit your-project-name
 ```
 
-The Composer scripts should handle all the PHP/Laravel related setup, all you'll need to do is install the npm dependencies:
+The Composer scripts handle the Laravel PHP setup. Then install the npm dependencies:
 ```bash
 npm install
 ```
@@ -37,22 +41,24 @@ Clone directly from source repository:
 ::: code-group
 
 ```bash [HTTPS]
-git clone https://github.com/connorabbas/laravel-primevue-starter-kit.git your-project-name
+git clone https://github.com/connorabbas/laravel-php-primevue-starter-kit.git your-project-name
 ```
 
 ```bash [SSH]
-git clone git@github.com:connorabbas/laravel-primevue-starter-kit.git your-project-name
+git clone git@github.com:connorabbas/laravel-php-primevue-starter-kit.git your-project-name
 ```
 
 :::
 
 Alternatively:
 
--   Create a new repository using the [public template](https://github.com/new?template_name=laravel-primevue-starter-kit&template_owner=connorabbas) (then clone)
--   Create a [new fork](https://github.com/connorabbas/laravel-primevue-starter-kit/fork) (then clone)
+-   Create a new repository using the [public template](https://github.com/new?template_name=laravel-php-primevue-starter-kit&template_owner=connorabbas) (then clone)
+-   Create a [new fork](https://github.com/connorabbas/laravel-php-primevue-starter-kit/fork) (then clone)
 -   Download the ZIP
 
 ### Setup
+
+For a Dev Container or Docker Compose, continue with the [Docker development guide](/development/docker). Use the steps below when running PHP, Composer, and Node.js directly on your machine.
 
 1. **Navigate to the project directory**:
 
@@ -65,11 +71,11 @@ Alternatively:
     ::: code-group
 
     ```bash [Unix/Mac]
-        cp .env.example .env
+    cp .env.example .env
     ```
 
-    ```bash [Windows]
-        copy .env.example .env
+    ```bat [Windows Command Prompt]
+    copy .env.example .env
     ```
 
     :::
@@ -97,3 +103,40 @@ Alternatively:
     ```bash
     npm install
     ```
+
+## Development checks
+
+Start the Vite Plus dev server:
+
+```bash
+npm run dev
+```
+
+Run the frontend checks used in CI:
+
+```bash
+npm run format:check
+npm run lint
+npm run typecheck
+```
+
+Apply formatting and lint fixes:
+
+```bash
+npm run format
+npm run lint:fix
+```
+
+Run the Pest test suite. Tests use an in-memory SQLite database:
+
+```bash
+php artisan test
+```
+
+After changing a named route or a PHP Data type, regenerate the frontend contracts:
+
+```bash
+php artisan typescript:transform
+```
+
+When upgrading an existing app, check files stored on the Laravel PHP `local` disk: it now defaults to `storage/app/private`. Move any existing private files that your application still needs to the new disk root. For SMTP, use `MAIL_SCHEME` in place of the old `MAIL_ENCRYPTION` setting.
