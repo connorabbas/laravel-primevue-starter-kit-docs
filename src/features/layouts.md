@@ -1,6 +1,6 @@
 # Layouts
 
-Similar to the official Laravel version, this starter kit includes two different primary layouts for you to choose from: a "sidebar" layout and a "header" layout. 
+Like the official Vue starter kit for Laravel PHP, this starter kit includes two primary layouts: a sidebar layout and a header layout.
 
 The home page (`index`, `/`) is public. The dashboard requires authentication and a verified email address. Account settings require authentication and are registered in `routes/web.php`: `settings` redirects to `profile.edit`, `settings.password.edit` and `settings.password.update` handle password changes, and `appearance.edit` loads the theme settings.
 

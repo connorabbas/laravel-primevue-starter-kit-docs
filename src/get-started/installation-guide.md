@@ -6,15 +6,17 @@ The starter kit requires PHP 8.5, Composer, and Node.js 22 (22.18 or newer in th
 
 ### Basic
 
-The easiest way to get started developing locally is to use either [Laravel Herd](https://herd.laravel.com/windows), or [Laragon](https://laragon.org/). Reference [Laravel's installation docs](https://laravel.com/docs/master/installation#creating-a-laravel-project) to learn more. It's recommended to use the [Laravel Installer](#laravel-installer) installation option for this type of environment.
+The easiest way to get started developing locally is to use either [Laravel Herd](https://herd.laravel.com/windows) or [Laragon](https://laragon.org/). See the [Laravel PHP installation docs](https://laravel.com/php/docs/master/installation#creating-a-laravel-project) for more details. The [Laravel Installer](#laravel-installer) is the recommended option for this environment.
 
 ### Docker
+
+The starter kit's development container uses [Server Side Up's PHP Docker images](https://serversideup.net/open-source/docker-php/) for a ready-to-use PHP-FPM and Nginx setup with security-focused defaults, including non-root operation.
 
 Use [Manual (Git)](#manual-git) to clone the starter kit, then follow the [Docker development guide](/development/docker) for setup and dependency installation inside the container.
 
 ## Laravel Installer
 
-Setup a new project using the [Laravel installer](https://laravel.com/docs/master/installation#installing-php):
+Set up a new project using the [Laravel Installer](https://laravel.com/php/docs/master/installation#installing-php):
 
 ```bash
 laravel new your-project-name --using=connora/laravel-primevue-starter-kit
@@ -28,7 +30,7 @@ If you don't want to use the Laravel installer, you can use Composer directly:
 composer create-project connora/laravel-primevue-starter-kit your-project-name
 ```
 
-The Composer scripts should handle all the PHP/Laravel related setup, all you'll need to do is install the npm dependencies:
+The Composer scripts handle the Laravel PHP setup. Then install the npm dependencies:
 ```bash
 npm install
 ```
@@ -69,11 +71,11 @@ For a Dev Container or Docker Compose, continue with the [Docker development gui
     ::: code-group
 
     ```bash [Unix/Mac]
-        cp .env.example .env
+    cp .env.example .env
     ```
 
-    ```bash [Windows]
-        copy .env.example .env
+    ```bat [Windows Command Prompt]
+    copy .env.example .env
     ```
 
     :::
@@ -104,8 +106,37 @@ For a Dev Container or Docker Compose, continue with the [Docker development gui
 
 ## Development checks
 
-Run `npm run dev` for the Vite Plus dev server. Use `npm run format:check`, `npm run lint`, and `npm run typecheck` to run the frontend checks used in CI. `npm run format` and `npm run lint:fix` apply formatting and lint fixes.
+Start the Vite Plus dev server:
 
-Run `php artisan test` for the PHPUnit suite. Tests use an in-memory SQLite database. After changing a named route or a PHP Data type, run `php artisan typescript:transform` to regenerate the frontend contracts.
+```bash
+npm run dev
+```
 
-When upgrading an existing app, check files stored on Laravel's `local` disk: it now defaults to `storage/app/private`. Move any existing private files that your application still needs to the new disk root. For SMTP, use `MAIL_SCHEME` in place of the old `MAIL_ENCRYPTION` setting.
+Run the frontend checks used in CI:
+
+```bash
+npm run format:check
+npm run lint
+npm run typecheck
+```
+
+Apply formatting and lint fixes:
+
+```bash
+npm run format
+npm run lint:fix
+```
+
+Run the Pest test suite. Tests use an in-memory SQLite database:
+
+```bash
+php artisan test
+```
+
+After changing a named route or a PHP Data type, regenerate the frontend contracts:
+
+```bash
+php artisan typescript:transform
+```
+
+When upgrading an existing app, check files stored on the Laravel PHP `local` disk: it now defaults to `storage/app/private`. Move any existing private files that your application still needs to the new disk root. For SMTP, use `MAIL_SCHEME` in place of the old `MAIL_ENCRYPTION` setting.

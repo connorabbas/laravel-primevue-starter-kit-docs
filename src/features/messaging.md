@@ -55,13 +55,13 @@ For client-only actions (e.g., clipboard copy), you should still use [`useToast(
 
 ## Automatic Toast Error Handling
 
-Inertia provides [error handling](https://inertiajs.com/docs/v3/advanced/error-handling) for XHR requests utilizing a full-page response modal and Laravel's built-in error pages. However, for SPA-style application flows with asynchronous requests, a full-page blocking modal isn't the most user-friendly experience. This starter kit provides an alternative approach, utilizing PrimeVue's `<Toast />` component to automatically display errors / warnings for failed mutation requests (POST, PATCH, PUT, DELETE) or network errors. You do not need to manually wire `useToast()` error handlers in your Vue pages.
+Inertia provides [error handling](https://inertiajs.com/docs/v3/advanced/error-handling) for XHR requests utilizing a full-page response modal and Laravel PHP's built-in error pages. However, for SPA-style application flows with asynchronous requests, a full-page blocking modal isn't the most user-friendly experience. This starter kit provides an alternative approach, utilizing PrimeVue's `<Toast />` component to automatically display errors / warnings for failed mutation requests (POST, PATCH, PUT, DELETE) or network errors. You do not need to manually wire `useToast()` error handlers in your Vue pages.
 
 This functionality is handled by the `respond()` exception callback in `bootstrap/app.php`, paired with Inertia's global [`httpException`](https://inertiajs.com/docs/v3/advanced/events#http-exception) and [`networkError`](https://inertiajs.com/docs/v3/advanced/events#network-error) event listeners.
 
 - Inertia mutations show a `warn` toast for `4xx` errors and an `error` toast for `5xx` errors outside debug mode.
 - Navigation errors render the `Error` page with shared Inertia props. An expired browser session (`419`) redirects back with an inline `warn_message`.
-- API and ordinary JSON requests retain their Laravel responses. Network failures display a connection error toast.
+- API and ordinary JSON requests retain their default Laravel PHP responses. Network failures display a connection error toast.
 
 Error descriptions and icon identifiers come from `config/errors.php` and can be customized. Register additional Lucide icons in `AppRoot.vue`.
 

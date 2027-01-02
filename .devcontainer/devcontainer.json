@@ -4,11 +4,9 @@
     "dockerComposeFile": [
         "../docker-compose.yml"
     ],
+    "onCreateCommand": ["/bin/bash", "${containerWorkspaceFolder}/.devcontainer/onCreateCommand.sh"],
     "service": "docs",
     "workspaceFolder": "/workspace",
-    "mounts": [
-        "type=bind,source=/home/${localEnv:USER}/.ssh,target=/home/node/.ssh,readonly"
-    ],
     "customizations": {
         "vscode": {
             "extensions": [
@@ -25,7 +23,8 @@
                 "pmneo.tsimporter"
             ],
             "settings": {
-                "terminal.integrated.shell.linux": "/bin/sh",
+                "remote.autoForwardPorts": false,
+                "terminal.integrated.defaultProfile.linux": "bash",
                 "html.format.wrapAttributes": "force-expand-multiline",
                 "[vue]": {
                     "editor.defaultFormatter": "Vue.volar",
@@ -34,9 +33,7 @@
             }
         }
     },
-    "postCreateCommand": "chown -R 1000:1000 /workspace",
-    "remoteUser": "node"
-    // "forwardPorts": [],
-    // "runServices": [],
-    // "shutdownAction": "none",
+    "remoteUser": "node",
+    "updateRemoteUserUID": false,
+    "shutdownAction": "none"
 }
