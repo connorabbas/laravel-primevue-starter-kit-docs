@@ -61,7 +61,7 @@ Use `/mcp` in Claude Code to check the connection.
 
 ## Project rules and skills
 
-The rules are already recorded under `.ai/rules/`. The index at `.ai/rules/index.md` maps each rule file to the paths it covers. Rules cover typed Laravel Data objects, shared Inertia props and flash, PrimeVue theming and components, menu wrappers, pagination, and icon usage. For a new convention, ask your agent to record it with a file glob, a short title, and the rule. Boost’s `record-rule` tool updates the scoped Markdown and index.
+The rules are already recorded under `.ai/rules/`. The index at `.ai/rules/index.md` maps each rule file to the paths it covers. Rules cover typed Laravel Data objects, shared Inertia props and flash, PrimeVue theming and components, menu wrappers, and icon usage. For a new convention, ask your agent to record it with a file glob, a short title, and the rule. Boost’s `record-rule` tool updates the scoped Markdown and index.
 
 Your local `boost.json` records the selected agents and skills. After updating the Boost package, refresh its generated guidelines and skills from the project root:
 
