@@ -56,13 +56,6 @@ export default defineConfig({
                     { text: 'Theming', link: '/features/theming' },
                     { text: 'Layouts', link: '/features/layouts' },
                     { text: 'Messaging', link: '/features/messaging' },
-                    {
-                        text: 'Composables',
-                        items: [
-                            { text: 'usePaginatedData', link: '/features/composables/usePaginatedData' },
-                            { text: 'usePaginatedDataTable', link: '/features/composables/usePaginatedDataTable' },
-                        ],
-                    },
                 ],
             },
         ],
